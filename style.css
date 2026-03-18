@@ -1,0 +1,332 @@
+  /* ── Reset & Base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #05050d;
+      padding: 48px 24px;
+      font-family: 'Exo 2', sans-serif;
+    }
+
+    /* ── Grid ── */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 32px;
+      width: 100%;
+      max-width: 1200px;
+    }
+
+    /* ── Card Shell ── */
+    .ecard {
+      position: relative;
+      border-radius: 18px;
+      padding: 32px 24px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    .ecard:hover { transform: translateY(-6px) scale(1.02); }
+
+    /*
+     * Spinning border trick:
+     *  ::before  — the conic-gradient layer, oversized, rotates infinitely
+     *  ::after   — the inner mask that re-draws the dark background,
+     *              leaving only a ~2px glowing rim visible
+     */
+    .ecard::before {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      border-radius: 20px;
+      z-index: 0;
+      animation: borderSpin 3s linear infinite;
+    }
+
+    .ecard::after {
+      content: '';
+      position: absolute;
+      inset: 2px;
+      border-radius: 16px;
+      background: inherit; /* picks up the card's own background */
+      z-index: 1;
+    }
+
+    /* All real content sits above the ::after mask */
+    .ecard .inner {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 12px;
+    }
+
+    /* ── Spinning border animation ── */
+    @keyframes borderSpin {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    /* ── Pulsing dot ── */
+    .glow-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1);   opacity: 1;   }
+      50%       { transform: scale(1.4); opacity: 0.7; }
+    }
+
+    /* ── Typography ── */
+    .label {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .title {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      line-height: 1.2;
+    }
+
+    .subtitle {
+      font-size: 12px;
+      font-weight: 300;
+      letter-spacing: 0.5px;
+      line-height: 1.5;
+    }
+
+    /* ── Badge ── */
+    .badge {
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 20px;
+    }
+
+    /* ── Divider ── */
+    .divider {
+      width: 100%;
+      border: none;
+      border-top: 1px solid;
+      margin: 4px 0;
+    }
+
+    /* ── Stats ── */
+    .stats-row {
+      display: flex;
+      gap: 24px;
+      justify-content: center;
+    }
+
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .stat-val {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .stat-lbl {
+      font-size: 10px;
+      color: #444;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    /* ── Icon ring ── */
+    .icon-ring {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 1px solid;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+    }
+
+    /* ── Button ── */
+    .btn {
+      font-family: 'Exo 2', sans-serif;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 8px 20px;
+      border-radius: 6px;
+      border: 1px solid;
+      background: transparent;
+      cursor: pointer;
+      transition: background 0.2s;
+      margin-top: 4px;
+    }
+
+    /* ════════════════════════════════════════
+       COLOR THEMES — one section per card
+       Each theme sets:
+         • card bg + glow shadow
+         • ::before conic-gradient (the spinning arc)
+         • glow-dot color/shadow
+         • text colours
+         • badge, divider, stat-val, btn tints
+       ════════════════════════════════════════ */
+
+    /* —— Amber / Orange —— */
+    .ecard.amber {
+      background: #120d05;
+      box-shadow: 0 0 30px rgba(255,140,0,.15),
+                  inset 0 0 30px rgba(255,100,0,.05);
+    }
+    .ecard.amber::before {
+      background: conic-gradient(
+        from 0deg,
+        transparent 0%,
+        transparent 40%,
+        #ff8c00 50%,
+        #ff4500 55%,
+        transparent 65%,
+        transparent 100%
+      );
+    }
+    .ecard.amber .glow-dot  { background: #ff8c00; box-shadow: 0 0 12px #ff8c00, 0 0 30px rgba(255,140,0,.6); }
+    .ecard.amber .label     { color: #ff8c00; text-shadow: 0 0 10px rgba(255,140,0,.8); }
+    .ecard.amber .title     { color: #ffe0a0; }
+    .ecard.amber .subtitle  { color: #996633; }
+    .ecard.amber .badge     { background: rgba(255,140,0,.15); border: 1px solid rgba(255,140,0,.3); color: #ff8c00; }
+    .ecard.amber .divider   { border-color: rgba(255,140,0,.2); }
+    .ecard.amber .stat-val  { color: #ff8c00; text-shadow: 0 0 8px rgba(255,140,0,.5); }
+    .ecard.amber .icon-ring { border-color: rgba(255,140,0,.3); color: #ff8c00; }
+    .ecard.amber .btn       { border-color: rgba(255,140,0,.4); color: #ff8c00; }
+    .ecard.amber .btn:hover { background: rgba(255,140,0,.1); }
+
+    /* —— Cyan / Electric Blue —— */
+    .ecard.cyan {
+      background: #050d12;
+      box-shadow: 0 0 30px rgba(0,210,255,.15),
+                  inset 0 0 30px rgba(0,180,255,.05);
+    }
+    .ecard.cyan::before {
+      background: conic-gradient(
+        from 0deg,
+        transparent 0%,
+        transparent 40%,
+        #00d2ff 50%,
+        #0066ff 55%,
+        transparent 65%,
+        transparent 100%
+      );
+    }
+    .ecard.cyan .glow-dot  { background: #00d2ff; box-shadow: 0 0 12px #00d2ff, 0 0 30px rgba(0,210,255,.6); }
+    .ecard.cyan .label     { color: #00d2ff; text-shadow: 0 0 10px rgba(0,210,255,.8); }
+    .ecard.cyan .title     { color: #a0e8ff; }
+    .ecard.cyan .subtitle  { color: #336677; }
+    .ecard.cyan .badge     { background: rgba(0,210,255,.15); border: 1px solid rgba(0,210,255,.3); color: #00d2ff; }
+    .ecard.cyan .divider   { border-color: rgba(0,210,255,.2); }
+    .ecard.cyan .stat-val  { color: #00d2ff; text-shadow: 0 0 8px rgba(0,210,255,.5); }
+    .ecard.cyan .icon-ring { border-color: rgba(0,210,255,.3); color: #00d2ff; }
+    .ecard.cyan .btn       { border-color: rgba(0,210,255,.4); color: #00d2ff; }
+    .ecard.cyan .btn:hover { background: rgba(0,210,255,.1); }
+
+    /* —— Violet / Purple —— */
+    .ecard.violet {
+      background: #0a050f;
+      box-shadow: 0 0 30px rgba(180,0,255,.15),
+                  inset 0 0 30px rgba(120,0,255,.05);
+    }
+    .ecard.violet::before {
+      background: conic-gradient(
+        from 0deg,
+        transparent 0%,
+        transparent 40%,
+        #b400ff 50%,
+        #6600cc 55%,
+        transparent 65%,
+        transparent 100%
+      );
+    }
+    .ecard.violet .glow-dot  { background: #b400ff; box-shadow: 0 0 12px #b400ff, 0 0 30px rgba(180,0,255,.6); }
+    .ecard.violet .label     { color: #b400ff; text-shadow: 0 0 10px rgba(180,0,255,.8); }
+    .ecard.violet .title     { color: #e0a0ff; }
+    .ecard.violet .subtitle  { color: #663388; }
+    .ecard.violet .badge     { background: rgba(180,0,255,.15); border: 1px solid rgba(180,0,255,.3); color: #b400ff; }
+    .ecard.violet .divider   { border-color: rgba(180,0,255,.2); }
+    .ecard.violet .stat-val  { color: #cc44ff; text-shadow: 0 0 8px rgba(180,0,255,.5); }
+    .ecard.violet .icon-ring { border-color: rgba(180,0,255,.3); color: #b400ff; }
+    .ecard.violet .btn       { border-color: rgba(180,0,255,.4); color: #b400ff; }
+    .ecard.violet .btn:hover { background: rgba(180,0,255,.1); }
+
+    /* —— Green / Neon —— */
+    .ecard.green {
+      background: #050f08;
+      box-shadow: 0 0 30px rgba(0,255,100,.15),
+                  inset 0 0 30px rgba(0,200,80,.05);
+    }
+    .ecard.green::before {
+      background: conic-gradient(
+        from 0deg,
+        transparent 0%,
+        transparent 40%,
+        #00ff64 50%,
+        #00aa40 55%,
+        transparent 65%,
+        transparent 100%
+      );
+    }
+    .ecard.green .glow-dot  { background: #00ff64; box-shadow: 0 0 12px #00ff64, 0 0 30px rgba(0,255,100,.6); }
+    .ecard.green .label     { color: #00ff64; text-shadow: 0 0 10px rgba(0,255,100,.8); }
+    .ecard.green .title     { color: #a0ffcc; }
+    .ecard.green .subtitle  { color: #336644; }
+    .ecard.green .badge     { background: rgba(0,255,100,.15); border: 1px solid rgba(0,255,100,.3); color: #00ff64; }
+    .ecard.green .divider   { border-color: rgba(0,255,100,.2); }
+    .ecard.green .stat-val  { color: #00ff64; text-shadow: 0 0 8px rgba(0,255,100,.5); }
+    .ecard.green .icon-ring { border-color: rgba(0,255,100,.3); color: #00ff64; }
+    .ecard.green .btn       { border-color: rgba(0,255,100,.4); color: #00ff64; }
+    .ecard.green .btn:hover { background: rgba(0,255,100,.1); }
+
+    /* —— Rose / Pink —— */
+    .ecard.rose {
+      background: #120508;
+      box-shadow: 0 0 30px rgba(255,50,120,.15),
+                  inset 0 0 30px rgba(255,0,80,.05);
+    }
+    .ecard.rose::before {
+      background: conic-gradient(
+        from 0deg,
+        transparent 0%,
+        transparent 40%,
+        #ff3278 50%,
+        #cc0044 55%,
+        transparent 65%,
+        transparent 100%
+      );
+    }
+    .ecard.rose .glow-dot  { background: #ff3278; box-shadow: 0 0 12px #ff3278, 0 0 30px rgba(255,50,120,.6); }
+    .ecard.rose .label     { color: #ff3278; text-shadow: 0 0 10px rgba(255,50,120,.8); }
+    .ecard.rose .title     { color: #ffa0c8; }
+    .ecard.rose .subtitle  { color: #772244; }
+    .ecard.rose .badge     { background: rgba(255,50,120,.15); border: 1px solid rgba(255,50,120,.3); color: #ff3278; }
+    .ecard.rose .divider   { border-color: rgba(255,50,120,.2); }
+    .ecard.rose .stat-val  { color: #ff3278; text-shadow: 0 0 8px rgba(255,50,120,.5); }
+    .ecard.rose .icon-ring { border-color: rgba(255,50,120,.3); color: #ff3278; }
+    .ecard.rose .btn       { border-color: rgba(255,50,120,.4); color: #ff3278; }
+    .ecard.rose .btn:hover { background: rgba(255,50,120,.1); }

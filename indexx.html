@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Electric Border Cards</title>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="cards-grid">
+
+    <!-- ── Amber Card ── -->
+    <div class="ecard amber">
+      <div class="inner">
+        <div class="glow-dot"></div>
+        <span class="label">Energy Core</span>
+        <div class="icon-ring">⚡</div>
+        <p class="title">Power Grid</p>
+        <p class="subtitle">Ultra-high voltage distribution network interface</p>
+        <span class="badge">Active</span>
+        <hr class="divider" />
+        <div class="stats-row">
+          <div class="stat-item"><span class="stat-val">9.4k</span><span class="stat-lbl">Volts</span></div>
+          <div class="stat-item"><span class="stat-val">82%</span><span class="stat-lbl">Load</span></div>
+          <div class="stat-item"><span class="stat-val">0.3ms</span><span class="stat-lbl">Latency</span></div>
+        </div>
+        <button class="btn" onclick="handleClick('Power Grid')">Monitor →</button>
+      </div>
+    </div>
+
+    <!-- ── Cyan Card ── -->
+    <div class="ecard cyan">
+      <div class="inner">
+        <div class="glow-dot"></div>
+        <span class="label">Data Stream</span>
+        <div class="icon-ring">◈</div>
+        <p class="title">Neural Net</p>
+        <p class="subtitle">Deep learning inference cluster at max throughput</p>
+        <span class="badge">Online</span>
+        <hr class="divider" />
+        <div class="stats-row">
+          <div class="stat-item"><span class="stat-val">128T</span><span class="stat-lbl">Ops/s</span></div>
+          <div class="stat-item"><span class="stat-val">99%</span><span class="stat-lbl">Uptime</span></div>
+          <div class="stat-item"><span class="stat-val">1.2μs</span><span class="stat-lbl">Ping</span></div>
+        </div>
+        <button class="btn" onclick="handleClick('Neural Net')">Connect →</button>
+      </div>
+    </div>
+
+    <!-- ── Violet Card ── -->
+    <div class="ecard violet">
+      <div class="inner">
+        <div class="glow-dot"></div>
+        <span class="label">Quantum Layer</span>
+        <div class="icon-ring">✦</div>
+        <p class="title">Dark Matter</p>
+        <p class="subtitle">Entangled qubit array with error correction</p>
+        <span class="badge">Stable</span>
+        <hr class="divider" />
+        <div class="stats-row">
+          <div class="stat-item"><span class="stat-val">512q</span><span class="stat-lbl">Qubits</span></div>
+          <div class="stat-item"><span class="stat-val">0.01%</span><span class="stat-lbl">Error</span></div>
+          <div class="stat-item"><span class="stat-val">4K</span><span class="stat-lbl">Depth</span></div>
+        </div>
+        <button class="btn" onclick="handleClick('Dark Matter')">Entangle →</button>
+      </div>
+    </div>
+
+    <!-- ── Green Card ── -->
+    <div class="ecard green">
+      <div class="inner">
+        <div class="glow-dot"></div>
+        <span class="label">Bio Matrix</span>
+        <div class="icon-ring">⬡</div>
+        <p class="title">CellForge</p>
+        <p class="subtitle">Synthetic biology synthesis engine running hot</p>
+        <span class="badge">Replicating</span>
+        <hr class="divider" />
+        <div class="stats-row">
+          <div class="stat-item"><span class="stat-val">4.2M</span><span class="stat-lbl">Cells</span></div>
+          <div class="stat-item"><span class="stat-val">37°C</span><span class="stat-lbl">Temp</span></div>
+          <div class="stat-item"><span class="stat-val">94%</span><span class="stat-lbl">Yield</span></div>
+        </div>
+        <button class="btn" onclick="handleClick('CellForge')">Sequence →</button>
+      </div>
+    </div>
+
+    <!-- ── Rose Card ── -->
+    <div class="ecard rose">
+      <div class="inner">
+        <div class="glow-dot"></div>
+        <span class="label">Plasma Field</span>
+        <div class="icon-ring">♦</div>
+        <p class="title">Fusion Core</p>
+        <p class="subtitle">Tokamak magnetic confinement at peak ignition</p>
+        <span class="badge">Critical</span>
+        <hr class="divider" />
+        <div class="stats-row">
+          <div class="stat-item"><span class="stat-val">15MK</span><span class="stat-lbl">Temp</span></div>
+          <div class="stat-item"><span class="stat-val">2.4T</span><span class="stat-lbl">Field</span></div>
+          <div class="stat-item"><span class="stat-val">Q=1.8</span><span class="stat-lbl">Gain</span></div>
+        </div>
+        <button class="btn" onclick="handleClick('Fusion Core')">Ignite →</button>
+      </div>
+    </div>
+
+  </div>
+
+<script src="script.js"></script>
+</body>
+</html>
